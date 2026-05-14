@@ -1,957 +1,717 @@
-# PRD - eSPPD (Electronic Surat Perintah Perjalanan Dinas)
+# PRD - eSPPD
 
 ## 1. Informasi Dokumen
 
 | Item | Detail |
 |---|---|
 | Nama Sistem | eSPPD |
-| Kepanjangan | Electronic Surat Perintah Perjalanan Dinas |
-| Versi PRD | 1.1 |
-| Status Dokumen | Draft siap implementasi |
-| Platform | Web, dengan opsi Desktop |
-| Framework Backend | Laravel 12 |
-| Framework Frontend | Livewire 3 |
-| UI Framework | Bootstrap 5 + CoreUI |
-| Database | MySQL untuk produksi, SQLite untuk pengembangan/testing |
+| Nama Tampilan | Sistem Informasi Perjalanan Dinas |
+| Versi PRD | 2.0 |
+| Status Dokumen | Sesuai implementasi berjalan |
+| Platform | Web responsive desktop, tablet, dan smartphone |
+| Backend | Laravel 12 |
+| Frontend | Blade, Livewire 3, Bootstrap 5, CoreUI |
+| Database | SQLite untuk pengembangan, MySQL/MariaDB untuk produksi |
 | Developer | Combrof Digital Solution |
 
 ---
 
-## 2. Latar Belakang
+## 2. Ringkasan Produk
 
-eSPPD merupakan sistem digital untuk pengelolaan administrasi perjalanan dinas pada instansi pemerintah secara terintegrasi.
+eSPPD adalah aplikasi administrasi perjalanan dinas untuk mengelola Surat Tugas/SPT, SPPD, rincian biaya, kwitansi, bukti perjalanan, laporan perjalanan, approval, audit log, dan dokumen cetak PDF dalam satu sistem.
 
-Sistem ini dibuat untuk menggantikan proses manual menggunakan Microsoft Word dan Excel yang sering menyebabkan:
-
-- Kesalahan input data.
-- Nomor surat ganda.
-- Arsip sulit dicari.
-- Proses persetujuan lambat.
-- Rekap anggaran tidak otomatis.
-- Monitoring perjalanan dinas tidak realtime.
-- Risiko kehilangan dokumen fisik atau file lokal.
-
-Dengan eSPPD, seluruh proses perjalanan dinas dapat dilakukan secara digital mulai dari pembuatan surat tugas, SPPD, rincian biaya, approval, pencetakan dokumen, hingga penyimpanan arsip digital.
+Sistem menggantikan alur manual berbasis Word/Excel yang rawan nomor ganda, salah input, arsip tercecer, dan sulit dipantau. Aplikasi menyediakan workflow digital dari pembuatan pengajuan sampai pelaporan perjalanan dan pencetakan dokumen.
 
 ---
 
-## 3. Tujuan Sistem
+## 3. Tujuan
 
-- Mempermudah pengelolaan perjalanan dinas.
-- Mempercepat proses administrasi dan persetujuan.
-- Mengotomatisasi nomor surat tugas dan nomor SPPD.
-- Menyediakan arsip digital terpusat.
-- Mempermudah monitoring anggaran perjalanan dinas.
-- Mengurangi kesalahan input dan duplikasi data.
-- Menyediakan laporan perjalanan dinas secara realtime.
-- Menyediakan dokumen PDF yang konsisten dan siap cetak.
-- Menyediakan validasi dokumen melalui QR Code.
+- Mempercepat pembuatan Surat Tugas, SPPD, dan Kwitansi.
+- Mengurangi kesalahan input dan duplikasi nomor dokumen.
+- Menyediakan rincian biaya dengan kalkulasi otomatis.
+- Menyediakan master standar biaya sebagai acuan pengisian.
+- Menyediakan dokumen PDF yang dapat direview dan dicetak.
+- Menyediakan editor format surat penuh yang fleksibel.
+- Menyimpan bukti perjalanan dan laporan perjalanan secara digital.
+- Mencatat riwayat perubahan penting untuk kebutuhan audit.
+- Menyediakan tampilan profesional dan responsif untuk desktop serta smartphone.
 
 ---
 
 ## 4. Ruang Lingkup
 
-### 4.1 Termasuk Dalam Sistem
+### 4.1 Termasuk
 
-- Manajemen user dan role.
-- Manajemen data pegawai.
-- Pembuatan dan pengelolaan surat tugas.
-- Pembuatan dan pengelolaan SPPD.
-- Pengelolaan rincian biaya perjalanan dinas.
-- Approval bertahap oleh pimpinan dan bendahara.
-- Upload dan pengelolaan lampiran/arsip digital.
-- Cetak dokumen PDF.
-- Pengaturan template surat tugas, SPPD, dan kwitansi.
-- Upload kop surat siap pakai.
-- QR Code untuk validasi dokumen.
-- Laporan dan export data.
-- Dashboard monitoring.
+- Authentication dan role pengguna.
+- Manajemen akun pengguna.
+- Manajemen pegawai.
+- Surat Tugas/SPT.
+- SPPD.
+- Rincian biaya.
+- Master standar biaya.
+- Approval pimpinan.
+- Verifikasi bendahara.
+- Kwitansi.
+- Upload bukti perjalanan.
+- Laporan perjalanan.
+- Riwayat perubahan template/dokumen/master data.
+- Pengaturan profil instansi.
+- Pengaturan nomor dokumen.
+- Upload logo dan kop surat jadi.
+- Editor WYSIWYG untuk format penuh SPT, SPPD, dan Kwitansi.
+- Preview format surat sebelum disimpan.
+- Review dan cetak PDF dokumen.
+- QR Code validasi.
+- Dashboard.
+- Laporan dan export Excel.
+- Responsive layout smartphone.
+- Branding aplikasi, favicon, dan powered by Combrof Digital Solution.
 
-### 4.2 Tidak Termasuk Pada Versi Awal
+### 4.2 Tidak Termasuk Saat Ini
 
-- Integrasi dengan sistem keuangan eksternal.
 - Tanda tangan elektronik tersertifikasi PSrE.
-- Reimbursement otomatis ke rekening pegawai.
-- Mobile app native Android/iOS.
-- Integrasi absensi, kepegawaian nasional, atau SIMDA/SIPD.
+- Integrasi SIPD/SIMDA atau sistem keuangan eksternal.
+- Pembayaran otomatis ke rekening pegawai.
+- Aplikasi native Android/iOS.
+- Workflow disposisi bertingkat multi-unit.
 
 ---
 
-## 5. Pengguna dan Hak Akses
+## 5. Role dan Hak Akses
 
 | Role | Deskripsi |
 |---|---|
-| Admin | Mengelola konfigurasi sistem, user, role, data master, dan seluruh data transaksi. |
-| Operator | Membuat surat tugas, SPPD, rincian biaya, dan mengelola arsip dokumen. |
-| Pimpinan | Meninjau dan menyetujui/menolak pengajuan perjalanan dinas. |
-| Bendahara | Memverifikasi rincian biaya dan menyetujui/menolak pembiayaan perjalanan dinas. |
-| Pegawai | Melihat riwayat perjalanan dinas dan mengunduh dokumen miliknya. |
-
-### 5.1 Matriks Hak Akses
+| Admin | Mengelola seluruh data, akun, setting, template, master biaya, dokumen, dan riwayat. |
+| Operator | Membuat Surat Tugas, SPPD, rincian biaya, dan upload bukti. |
+| Pimpinan | Melihat data, approval Surat Tugas, laporan, dan riwayat tertentu. |
+| Bendahara | Mengelola/verifikasi rincian biaya, melihat bukti, dan laporan. |
+| Pegawai | Melihat dokumen miliknya, upload bukti, dan mengisi laporan perjalanan. |
 
 | Fitur | Admin | Operator | Pimpinan | Bendahara | Pegawai |
 |---|---:|---:|---:|---:|---:|
 | Dashboard | Ya | Ya | Ya | Ya | Terbatas |
-| Kelola User | Ya | Tidak | Tidak | Tidak | Tidak |
-| Kelola Pegawai | Ya | Ya | Lihat | Lihat | Lihat diri sendiri |
-| Buat Surat Tugas | Ya | Ya | Tidak | Tidak | Tidak |
-| Edit Surat Tugas Draft | Ya | Ya | Tidak | Tidak | Tidak |
-| Approval Pimpinan | Ya | Tidak | Ya | Tidak | Tidak |
-| Buat SPPD | Ya | Ya | Tidak | Tidak | Tidak |
-| Kelola Rincian Biaya | Ya | Ya | Lihat | Ya | Lihat milik sendiri |
-| Approval Bendahara | Ya | Tidak | Tidak | Ya | Tidak |
-| Upload Arsip | Ya | Ya | Tidak | Ya | Terbatas |
+| Akun Pengguna | Ya | Tidak | Tidak | Tidak | Tidak |
+| Pegawai | Ya | Ya | Lihat | Lihat | Lihat terbatas |
+| Surat Tugas | Ya | Ya | Approval | Lihat | Lihat milik sendiri |
+| SPPD | Ya | Ya | Lihat | Lihat | Lihat milik sendiri |
+| Rincian Biaya | Ya | Ya | Lihat | Ya | Lihat milik sendiri |
+| Master Standar Biaya | Ya | Ya | Tidak | Ya | Tidak |
+| Upload Bukti | Ya | Ya | Lihat | Ya | Milik sendiri |
+| Laporan Perjalanan | Ya | Ya | Lihat | Lihat | Milik sendiri |
+| Setting/Template | Ya | Tidak | Tidak | Tidak | Tidak |
+| Riwayat Perubahan | Ya | Tidak | Ya | Tidak | Tidak |
 | Cetak PDF | Ya | Ya | Ya | Ya | Milik sendiri |
-| Laporan | Ya | Ya | Ya | Ya | Terbatas |
 
 ---
 
-## 6. Teknologi yang Digunakan
+## 6. Modul Sistem
 
-| Kebutuhan | Teknologi |
-|---|---|
-| Backend | Laravel 12 |
-| Frontend interaktif | Livewire 3 |
-| UI | Bootstrap 5 + CoreUI |
-| Database produksi | MySQL |
-| Database pengembangan/testing | SQLite |
-| PDF Generator | Laravel DomPDF |
-| QR Code | Endroid QRCode |
-| Export Excel | Laravel Excel |
-| Build tools | Vite |
-| Opsi desktop | NativePHP + Electron |
-
-Laravel digunakan untuk routing, authentication, authorization, ORM Eloquent, validation, file storage, queue/job, logging, dan security. Livewire digunakan untuk membangun antarmuka CRUD dan approval yang responsif tanpa JavaScript kompleks.
-
----
-
-## 7. Arsitektur Sistem
-
-```text
-User
-|-- Browser / Desktop Shell
-    |-- Livewire 3 Components
-    |-- Bootstrap 5 + CoreUI
-        |-- Laravel 12 Application
-            |-- Authentication & Authorization
-            |-- Business Services
-            |-- Eloquent Models
-            |-- File Storage
-            |-- PDF / QR / Excel Services
-                |-- MySQL / SQLite Database
-                |-- Local / Public / Private Storage
-```
-
-### 7.1 Prinsip Arsitektur
-
-- Server-side rendering dan interaktivitas utama menggunakan Livewire.
-- Setiap aksi penting divalidasi di backend.
-- Hak akses menggunakan policy/gate Laravel.
-- Dokumen yang sudah disetujui tidak boleh diubah tanpa mekanisme revisi.
-- File arsip disimpan melalui Laravel Storage, bukan path manual.
-- Nomor surat dan SPPD dibuat melalui service khusus agar tidak terjadi duplikasi.
-
----
-
-## 8. Modul Sistem
-
-### 8.1 Dashboard
+### 6.1 Dashboard
 
 Fitur:
 
-- Menampilkan total surat tugas.
-- Menampilkan total SPPD.
-- Menampilkan total biaya perjalanan dinas.
-- Menampilkan status pengajuan: draft, pending, disetujui, ditolak, selesai.
-- Grafik perjalanan dinas per bulan.
-- Daftar pengajuan terbaru.
-- Daftar approval yang perlu ditindaklanjuti sesuai role.
+- Total Surat Tugas.
+- Total SPPD.
+- Total biaya.
+- Status Surat Tugas.
+- Pengajuan terbaru.
+- Approval tertunda.
+- Tampilan kartu metrik dengan ikon.
 
-Kriteria penerimaan:
+Kriteria:
 
-- Data dashboard berubah sesuai data transaksi terbaru.
-- User hanya melihat data sesuai hak aksesnya.
-- Admin dapat melihat ringkasan seluruh instansi.
+- Data sesuai role.
+- Pegawai hanya melihat data miliknya.
+- Tampilan responsif.
 
-### 8.2 Master Pegawai
-
-Fitur:
-
-- Tambah, edit, hapus nonaktif, dan lihat detail pegawai.
-- Pencarian berdasarkan nama, NIP, jabatan, dan unit kerja.
-- Import pegawai dari Excel.
-- Export data pegawai ke Excel/PDF.
-- Relasi pegawai dengan akun user.
-
-Data minimal:
-
-- NIP.
-- Nama.
-- Pangkat/golongan.
-- Jabatan.
-- Unit kerja.
-- Nomor telepon.
-- Email.
-- Status aktif/nonaktif.
-
-Kriteria penerimaan:
-
-- NIP harus unik.
-- Pegawai nonaktif tidak dapat dipilih untuk pengajuan baru.
-- Import Excel menampilkan ringkasan data berhasil dan gagal.
-
-### 8.3 Surat Tugas
+### 6.2 Akun Pengguna
 
 Fitur:
 
-- Membuat surat tugas.
+- Daftar akun.
+- Tambah akun.
+- Edit akun.
+- Hapus akun.
+- Pilih role.
+- Relasi akun dengan pegawai.
+- Password wajib saat tambah dan opsional saat edit.
+
+Aturan:
+
+- Admin terakhir tidak boleh dihapus.
+- User tidak boleh menghapus akun yang sedang dipakai.
+- Role pegawai wajib dihubungkan dengan data pegawai.
+- Email harus unik.
+
+### 6.3 Pegawai
+
+Fitur:
+
+- CRUD pegawai.
+- Data NIP, nama, pangkat, golongan, jabatan, unit kerja, telepon, email, status.
+- Relasi pegawai ke akun pengguna.
+
+Aturan:
+
+- NIP unik.
+- Pegawai nonaktif tidak direkomendasikan untuk pengajuan baru.
+
+### 6.4 Surat Tugas/SPT
+
+Fitur:
+
+- Buat draft Surat Tugas.
 - Generate nomor surat otomatis.
-- Memilih satu atau beberapa pegawai yang ditugaskan.
-- Mengisi maksud perjalanan, tujuan, tanggal berangkat, dan tanggal kembali.
-- Simpan sebagai draft.
+- Pilih pegawai yang ditugaskan.
 - Ajukan ke pimpinan.
-- Cetak PDF setelah disetujui.
-- QR Code validasi dokumen.
+- Approval/penolakan pimpinan.
+- Review dan cetak PDF SPT.
+- QR Code validasi.
 
-Aturan bisnis:
+Aturan:
 
 - Tanggal kembali tidak boleh lebih awal dari tanggal berangkat.
-- Nomor surat tidak boleh ganda.
-- Surat tugas yang sudah diajukan tidak dapat diedit kecuali dikembalikan/ditolak.
-- Surat tugas yang sudah disetujui menjadi dasar pembuatan SPPD.
+- Nomor surat unik.
+- Surat Tugas yang sudah disetujui menjadi dasar pembuatan SPPD.
 
-Kriteria penerimaan:
-
-- Sistem dapat membuat nomor surat otomatis berdasarkan format yang dikonfigurasi.
-- PDF surat tugas menampilkan data pegawai, tujuan, tanggal, dan QR Code.
-- Status berubah sesuai proses approval.
-
-### 8.4 SPPD
+### 6.5 SPPD
 
 Fitur:
 
-- Membuat SPPD dari surat tugas yang disetujui.
+- Buat SPPD dari Surat Tugas yang disetujui.
 - Generate nomor SPPD otomatis.
-- Mengisi detail perjalanan, alat angkut, tempat berangkat, tempat tujuan, tanggal, dan pejabat terkait.
-- Cetak PDF SPPD.
-- QR Code validasi dokumen.
+- Data pegawai, tujuan, alat angkut, tanggal, dan pejabat terkait.
+- Review dan cetak PDF SPPD sesuai format master.
+- QR Code validasi.
 
-Aturan bisnis:
+Aturan:
 
-- SPPD hanya dapat dibuat dari surat tugas yang sudah disetujui.
-- Satu surat tugas dapat memiliki beberapa SPPD jika terdapat beberapa pegawai.
-- Setiap pegawai dalam surat tugas dapat memiliki satu SPPD utama.
-- Tanggal SPPD harus berada dalam rentang tanggal surat tugas, kecuali admin mengizinkan pengecualian.
+- SPPD hanya dibuat dari Surat Tugas yang disetujui.
+- Satu pegawai hanya memiliki satu SPPD untuk satu Surat Tugas.
 
-Kriteria penerimaan:
-
-- Nomor SPPD unik.
-- Data SPPD otomatis mengambil data dasar dari surat tugas.
-- PDF SPPD dapat dicetak setelah status valid.
-
-### 8.5 Rincian Biaya
+### 6.6 Rincian Biaya
 
 Fitur:
 
-- Input uang harian.
-- Input transport lokal.
-- Input tiket.
-- Input penginapan.
-- Input biaya lainnya.
-- Hitung total biaya otomatis.
-- Verifikasi oleh bendahara.
-- Cetak rincian biaya.
-- Cetak kwitansi pembayaran/perjalanan dinas.
+- Input biaya tiket pergi/pulang.
+- Input hotel/penginapan.
+- Input uang harian/lumpsum.
+- Input taxi pergi/pulang.
+- Input representatif.
+- Input tanggal kwitansi, hotel, transportasi, maskapai, nomor tiket, booking, sub kegiatan, sumber dana, PPTK, dan keterangan.
+- Tampilan dipisah per kategori.
+- Kalkulasi realtime di halaman.
+- Hitung ulang otomatis di backend.
+- Verifikasi bendahara.
 
-Aturan bisnis:
+Aturan:
 
-- Total biaya dihitung otomatis dari seluruh komponen biaya.
-- Nilai biaya tidak boleh negatif.
-- Rincian biaya yang sudah diverifikasi tidak dapat diedit oleh operator tanpa pembukaan revisi.
-- Bendahara dapat menyetujui atau menolak rincian biaya dengan catatan.
-- Kwitansi hanya dapat dicetak setelah rincian biaya diverifikasi atau sesuai hak khusus admin/bendahara.
+- Biaya tidak boleh negatif.
+- Total dihitung dari komponen.
+- Biaya yang sudah disetujui tidak dapat diedit.
+- Nomor SPM, Nomor SP2D, Kode SPPD Depan, dan Kode SPPD Belakang tidak ditampilkan di halaman rincian biaya.
 
-Kriteria penerimaan:
-
-- Total biaya selalu konsisten dengan item biaya.
-- Perubahan biaya terekam pada log aktivitas.
-- Bendahara melihat daftar biaya yang menunggu verifikasi.
-- PDF kwitansi menggunakan template teks kwitansi dan kop surat yang aktif.
-
-### 8.6 Approval
-
-Alur utama:
-
-```text
-Draft -> Diajukan -> Disetujui Pimpinan -> Diverifikasi Bendahara -> Selesai
-                 \-> Ditolak
-```
+### 6.7 Master Standar Biaya
 
 Fitur:
 
-- Approval pimpinan untuk surat tugas.
-- Approval/verifikasi bendahara untuk rincian biaya.
-- Catatan persetujuan atau penolakan.
-- Riwayat approval.
-- Filter daftar approval berdasarkan status.
+- Tambah, edit, hapus standar biaya.
+- Data tujuan, provinsi, kategori, uang harian, hotel, taxi, representatif, tiket, sumber dana, dan sub kegiatan.
+- Status aktif/nonaktif.
+- Dapat diterapkan ke form rincian biaya.
 
-Aturan bisnis:
+Kriteria:
 
-- Operator membuat draft dan mengajukan dokumen.
-- Pimpinan dapat menyetujui atau menolak surat tugas.
-- Bendahara memverifikasi biaya setelah surat tugas disetujui.
-- Dokumen yang ditolak dapat direvisi oleh operator dan diajukan ulang.
-- Semua aksi approval harus menyimpan waktu, user, status, dan catatan.
+- Standar aktif muncul sebagai pilihan pada rincian biaya.
+- Saat diterapkan, nilai biaya mengisi form dan kalkulasi realtime berjalan.
 
-Kriteria penerimaan:
-
-- User tidak dapat melakukan approval di luar rolenya.
-- Riwayat approval terlihat di detail pengajuan.
-- Status dokumen berubah otomatis setelah approval.
-
-### 8.7 Arsip Digital
+### 6.8 Kwitansi
 
 Fitur:
 
-- Upload lampiran pendukung.
-- Preview dokumen PDF/gambar.
-- Download dokumen.
-- Kategori dokumen: surat tugas, SPPD, kuitansi, tiket, hotel, laporan perjalanan, dan lainnya.
-- Pengaturan visibilitas dokumen sesuai role.
+- Preview kwitansi di browser.
+- Cetak/PDF kwitansi.
+- Format penuh kwitansi dapat diedit dari WYSIWYG.
+- Tabel, posisi tanda tangan, dan rincian biaya dapat diatur dari editor.
+- Terbilang otomatis.
 
-Aturan bisnis:
+Kriteria:
 
-- File harus memiliki tipe yang diizinkan.
-- Ukuran file maksimal mengikuti konfigurasi sistem.
-- File arsip tidak boleh diakses tanpa izin.
-- Penghapusan arsip penting menggunakan soft delete.
+- Kwitansi mengikuti data SPPD dan rincian biaya.
+- Placeholder biaya diganti otomatis saat cetak.
 
-Kriteria penerimaan:
-
-- File berhasil tersimpan dan dapat diunduh oleh user berwenang.
-- Preview tampil untuk PDF dan gambar.
-- Sistem menolak file yang tidak sesuai format/ukuran.
-
-### 8.8 Laporan
+### 6.9 Upload Bukti Perjalanan
 
 Fitur:
 
-- Rekap perjalanan dinas berdasarkan periode.
-- Rekap biaya berdasarkan periode.
-- Rekap perjalanan per pegawai.
-- Rekap perjalanan per unit kerja.
-- Rekap status approval.
-- Export Excel.
-- Export PDF.
+- Upload tiket.
+- Upload boarding pass.
+- Upload invoice hotel.
+- Upload bukti taxi.
+- Upload foto kegiatan.
+- Upload laporan/dokumen pendukung.
+- Lihat, buka, dan hapus bukti sesuai izin.
 
-Filter minimal:
+Aturan:
 
-- Periode tanggal.
-- Pegawai.
-- Unit kerja.
-- Status.
-- Tujuan.
+- Format file: PDF, JPG, JPEG, PNG, DOC, DOCX, XLS, XLSX.
+- Ukuran maksimal 5 MB untuk bukti perjalanan.
+- File disimpan melalui Laravel Storage.
 
-Kriteria penerimaan:
+### 6.10 Laporan Perjalanan
 
-- Hasil laporan sesuai filter.
-- Export Excel dan PDF menghasilkan data yang sama dengan tampilan.
-- User hanya dapat mengekspor data sesuai hak aksesnya.
+Fitur:
 
-### 8.9 Pengaturan Sistem
+- Isi tanggal laporan.
+- Isi hasil kegiatan.
+- Isi kendala.
+- Isi tindak lanjut.
+- Isi catatan.
+- Status draft, diajukan, selesai.
+- Ringkasan laporan tampil di detail SPPD.
+
+Aturan:
+
+- Pegawai dapat mengisi laporan untuk SPPD miliknya.
+- Admin/operator/bendahara/pimpinan dapat melihat sesuai role.
+
+### 6.11 Riwayat Perubahan
+
+Fitur:
+
+- Mencatat perubahan pengaturan.
+- Mencatat perubahan template.
+- Mencatat pembuatan/perubahan/pembatalan SPT.
+- Mencatat pembuatan/perubahan/status SPPD.
+- Mencatat rincian biaya dan verifikasi.
+- Mencatat master biaya.
+- Mencatat upload/hapus bukti.
+- Mencatat laporan perjalanan.
+- Mencatat akun pengguna.
+
+Data log:
+
+- User.
+- Kategori.
+- Aksi.
+- Ringkasan.
+- Data sebelum.
+- Data sesudah.
+- Waktu.
+
+### 6.12 Pengaturan Sistem
+
+Kategori setting:
+
+- Profil.
+- Surat & Nomor.
+- Format Penuh.
+- Cetak & Posisi.
+- Kwitansi.
+- Upload.
 
 Fitur:
 
 - Profil instansi.
-- Format nomor surat tugas.
-- Format nomor SPPD.
-- Format nomor kwitansi.
-- Pejabat penandatangan.
-- Batas ukuran upload.
 - Logo instansi.
-- Upload kop surat siap pakai.
-- Template teks surat tugas.
-- Template teks SPPD.
-- Template teks kwitansi.
+- Upload kop surat jadi.
+- Format nomor Surat Tugas.
+- Format nomor SPPD.
+- Pejabat penandatangan.
+- Bendahara kwitansi.
+- Margin dan posisi cetak.
+- Font kop otomatis.
+- Batas upload.
+- Editor format penuh SPT.
+- Editor format penuh SPPD.
+- Editor format penuh Kwitansi.
+- Review format SPT/SPPD/Kwitansi sebelum simpan.
 
-Template teks surat tugas minimal:
+### 6.13 Editor Format Penuh
 
-- Judul Surat Tugas.
-- Kalimat Pembuka.
-- Kalimat Penugasan.
-- Kalimat Penutup.
+Editor menggunakan TinyMCE dan mendukung:
 
-Template teks SPPD minimal:
+- Teks.
+- Bold, italic, underline.
+- Alignment.
+- Bullet/numbering.
+- Tabel.
+- Kode HTML terbatas.
+- Placeholder data dinamis.
 
-- Judul SPPD.
-- Teks Pemeriksaan SPPD.
-- Teks Perhatian SPPD.
+Placeholder utama:
 
-Template teks kwitansi minimal:
-
-- Judul Kwitansi.
-- Kalimat penerimaan pembayaran.
-- Kalimat uraian pembayaran.
-- Kalimat penutup/validasi kwitansi.
-
-Aturan kop surat:
-
-- Admin dapat mengupload kop surat yang sudah jadi sebagai gambar atau PDF/image hasil desain.
-- Kop surat digunakan sebagai header dokumen PDF resmi.
-- Sistem tidak perlu membangun ulang kop surat dari logo dan teks instansi jika file kop sudah tersedia.
-- Template dokumen tetap dapat menggunakan profil instansi untuk kebutuhan data dinamis di isi dokumen.
-
-Kriteria penerimaan:
-
-- Perubahan konfigurasi langsung digunakan pada dokumen baru.
-- Dokumen lama tetap mempertahankan nomor dan data saat dibuat.
-- Admin dapat mengubah teks template tanpa mengubah kode aplikasi.
-- Preview template menampilkan hasil sesuai kop surat dan teks yang tersimpan.
-- Upload kop surat menolak file yang tidak sesuai tipe dan ukuran konfigurasi.
-
----
-
-## 9. Alur Proses Bisnis
-
-### 9.1 Pembuatan Surat Tugas
-
-1. Operator membuat draft surat tugas.
-2. Operator memilih pegawai yang ditugaskan.
-3. Operator mengisi detail perjalanan.
-4. Sistem membuat nomor surat atau menyimpan nomor saat pengajuan, sesuai konfigurasi.
-5. Operator mengajukan surat tugas.
-6. Pimpinan menyetujui atau menolak.
-7. Jika disetujui, surat tugas dapat dicetak dan digunakan untuk membuat SPPD.
-8. Jika ditolak, operator dapat merevisi dan mengajukan ulang.
-
-### 9.2 Pembuatan SPPD dan Biaya
-
-1. Operator memilih surat tugas yang sudah disetujui.
-2. Sistem membuat SPPD untuk pegawai yang dipilih.
-3. Operator melengkapi detail perjalanan.
-4. Operator mengisi rincian biaya.
-5. Bendahara memverifikasi rincian biaya.
-6. Jika disetujui bendahara, status SPPD menjadi selesai.
-7. Dokumen dapat dicetak dan disimpan sebagai arsip.
+- `{kop_surat}`
+- `{nomor_surat}`
+- `{nomor_sppd}`
+- `{tanggal_surat}`
+- `{tanggal_sppd}`
+- `{nama_pegawai}`
+- `{nama_pegawai_upper}`
+- `{nip}`
+- `{jabatan_pegawai}`
+- `{unit_kerja}`
+- `{tujuan}`
+- `{maksud}`
+- `{tanggal_berangkat}`
+- `{tanggal_kembali}`
+- `{tabel_pegawai}`
+- `{tabel_sppd}`
+- `{catatan_perjalanan}`
+- `{tanda_tangan_penandatangan}`
+- `{tanda_tangan_penandatangan_atas}`
+- `{kwitansi_terima_dari}`
+- `{jumlah_uang}`
+- `{terbilang}`
+- `{teks_pembayaran_kwitansi}`
+- `{biaya_tiket_pergi}`
+- `{biaya_tiket_pulang}`
+- `{formula_penginapan}`
+- `{biaya_penginapan}`
+- `{formula_lumsum}`
+- `{biaya_lumsum}`
+- `{biaya_taxi}`
+- `{formula_representatif}`
+- `{biaya_representatif}`
+- `{nilai_total}`
+- `{tanggal_kwitansi_panjang}`
 
 ---
 
-## 10. Status Dokumen
+## 7. Alur Bisnis
+
+### 7.1 Surat Tugas sampai SPPD
+
+1. Operator/admin membuat Surat Tugas.
+2. Operator/admin mengajukan Surat Tugas.
+3. Pimpinan menyetujui atau menolak.
+4. Jika disetujui, operator/admin membuat SPPD.
+5. SPPD dapat direview dan dicetak.
+
+### 7.2 Rincian Biaya dan Kwitansi
+
+1. Operator/admin/bendahara membuka rincian biaya SPPD.
+2. Jika tersedia, pilih master standar biaya.
+3. Sistem mengisi nilai acuan ke form.
+4. User melengkapi detail biaya.
+5. Sistem menghitung total realtime dan backend.
+6. Biaya diajukan.
+7. Bendahara memverifikasi.
+8. Kwitansi dapat direview dan dicetak.
+
+### 7.3 Bukti dan Laporan
+
+1. User mengupload bukti perjalanan pada detail SPPD.
+2. Pegawai/admin mengisi laporan perjalanan.
+3. Ringkasan laporan tampil di detail SPPD.
+4. Riwayat perubahan tercatat otomatis.
+
+---
+
+## 8. Status Dokumen
 
 | Status | Keterangan |
 |---|---|
-| draft | Dokumen masih disusun dan belum diajukan. |
-| diajukan | Dokumen menunggu approval. |
-| disetujui_pimpinan | Surat tugas sudah disetujui pimpinan. |
-| ditolak | Dokumen ditolak dan perlu revisi jika akan diajukan ulang. |
-| diverifikasi_bendahara | Biaya sudah diverifikasi bendahara. |
-| selesai | Proses perjalanan dinas selesai secara administrasi. |
-| dibatalkan | Dokumen dibatalkan oleh user berwenang. |
+| draft | Dokumen masih disusun. |
+| diajukan | Dokumen menunggu approval/verifikasi. |
+| disetujui_pimpinan | Surat Tugas sudah disetujui pimpinan. |
+| ditolak | Dokumen ditolak. |
+| disetujui | Rincian biaya disetujui bendahara. |
+| selesai | Proses administrasi selesai. |
+| dibatalkan | Dokumen dibatalkan. |
 
 ---
 
-## 11. Format Nomor Dokumen
+## 9. Struktur Data Utama
 
-Format nomor disarankan dapat dikonfigurasi oleh admin.
+### 9.1 `users`
 
-Contoh format surat tugas:
+- `id`
+- `name`
+- `email`
+- `password`
+- `role`
+- `pegawai_id`
+- timestamps
 
-```text
-ST/{nomor_urut}/{kode_instansi}/{bulan_romawi}/{tahun}
-```
+### 9.2 `pegawais`
 
-Contoh format SPPD:
+- `id`
+- `nip`
+- `nama`
+- `pangkat`
+- `golongan`
+- `jabatan`
+- `unit_kerja`
+- `no_telepon`
+- `email`
+- `status`
+- soft deletes
 
-```text
-SPPD/{nomor_urut}/{kode_instansi}/{bulan_romawi}/{tahun}
-```
+### 9.3 `surat_tugas`
 
-Aturan:
+- `id`
+- `nomor_surat`
+- `tanggal_surat`
+- `maksud_perjalanan`
+- `tempat_berangkat`
+- `tempat_tujuan`
+- `tanggal_berangkat`
+- `tanggal_kembali`
+- `status`
+- approval fields
+- soft deletes
 
-- Nomor urut reset per tahun atau per bulan sesuai konfigurasi.
-- Nomor harus unik.
-- Nomor final sebaiknya dikunci saat dokumen diajukan agar tidak berubah.
-- Sistem harus menangani pembuatan nomor secara aman saat ada beberapa user membuat dokumen bersamaan.
+### 9.4 `sppds`
 
----
+- `id`
+- `surat_tugas_id`
+- `pegawai_id`
+- `nomor_sppd`
+- `tanggal_sppd`
+- `maksud_perjalanan`
+- `alat_angkut`
+- `tempat_berangkat`
+- `tempat_tujuan`
+- `tanggal_berangkat`
+- `tanggal_kembali`
+- `pejabat_pembuat_komitmen`
+- `pejabat_pengesah`
+- `status`
+- soft deletes
 
-## 12. Struktur Database
+### 9.5 `sppd_biayas`
 
-Struktur berikut adalah rancangan awal dan dapat disesuaikan saat implementasi migration Laravel.
+- Detail tiket.
+- Detail hotel.
+- Detail uang harian/lumpsum.
+- Detail taxi.
+- Detail representatif.
+- Total per kategori.
+- Total akhir.
+- Data kwitansi.
+- Data transport/maskapai.
+- Sub kegiatan, sumber dana, PPTK.
+- Status verifikasi.
 
-### 12.1 Tabel `users`
+### 9.6 `standar_biayas`
 
-```sql
-id BIGINT PRIMARY KEY
-name VARCHAR(255)
-email VARCHAR(255) UNIQUE
-password VARCHAR(255)
-role ENUM('admin','operator','pimpinan','bendahara','pegawai')
-pegawai_id BIGINT NULL
-email_verified_at TIMESTAMP NULL
-remember_token VARCHAR(100) NULL
-created_at TIMESTAMP
-updated_at TIMESTAMP
-```
+- `tujuan`
+- `provinsi`
+- `kategori`
+- `uang_harian`
+- `hotel`
+- `taxi_pergi`
+- `taxi_pulang`
+- `representatif`
+- `tiket_pergi`
+- `tiket_pulang`
+- `sumber_dana`
+- `sub_kegiatan`
+- `aktif`
 
-### 12.2 Tabel `pegawais`
+### 9.7 `sppd_buktis`
 
-```sql
-id BIGINT PRIMARY KEY
-nip VARCHAR(50) UNIQUE
-nama VARCHAR(255)
-pangkat VARCHAR(100) NULL
-golongan VARCHAR(50) NULL
-jabatan VARCHAR(255)
-unit_kerja VARCHAR(255)
-no_telepon VARCHAR(50) NULL
-email VARCHAR(255) NULL
-status ENUM('aktif','nonaktif') DEFAULT 'aktif'
-created_at TIMESTAMP
-updated_at TIMESTAMP
-deleted_at TIMESTAMP NULL
-```
+- `sppd_id`
+- `jenis`
+- `judul`
+- `file_path`
+- `file_name`
+- `mime_type`
+- `file_size`
+- `catatan`
+- `uploaded_by`
 
-### 12.3 Tabel `surat_tugas`
+### 9.8 `sppd_laporans`
 
-```sql
-id BIGINT PRIMARY KEY
-nomor_surat VARCHAR(255) UNIQUE
-tanggal_surat DATE
-maksud_perjalanan TEXT
-tempat_berangkat VARCHAR(255) NULL
-tempat_tujuan VARCHAR(255)
-tanggal_berangkat DATE
-tanggal_kembali DATE
-status VARCHAR(50)
-created_by BIGINT
-approved_by BIGINT NULL
-approved_at TIMESTAMP NULL
-rejected_by BIGINT NULL
-rejected_at TIMESTAMP NULL
-catatan TEXT NULL
-created_at TIMESTAMP
-updated_at TIMESTAMP
-deleted_at TIMESTAMP NULL
-```
+- `sppd_id`
+- `tanggal_laporan`
+- `hasil_kegiatan`
+- `kendala`
+- `tindak_lanjut`
+- `catatan`
+- `status`
+- `submitted_by`
+- `submitted_at`
 
-### 12.4 Tabel `surat_tugas_pegawai`
+### 9.9 `riwayat_perubahans`
 
-```sql
-id BIGINT PRIMARY KEY
-surat_tugas_id BIGINT
-pegawai_id BIGINT
-peran VARCHAR(100) NULL
-created_at TIMESTAMP
-updated_at TIMESTAMP
-```
+- `user_id`
+- `subject_type`
+- `subject_id`
+- `kategori`
+- `aksi`
+- `ringkasan`
+- `data_sebelum`
+- `data_sesudah`
+- timestamps
 
-### 12.5 Tabel `sppds`
+### 9.10 `system_settings`
 
-```sql
-id BIGINT PRIMARY KEY
-surat_tugas_id BIGINT
-pegawai_id BIGINT
-nomor_sppd VARCHAR(255) UNIQUE
-tanggal_sppd DATE
-maksud_perjalanan TEXT
-alat_angkut VARCHAR(255)
-tempat_berangkat VARCHAR(255) NULL
-tempat_tujuan VARCHAR(255)
-tanggal_berangkat DATE
-tanggal_kembali DATE
-status VARCHAR(50)
-created_by BIGINT
-created_at TIMESTAMP
-updated_at TIMESTAMP
-deleted_at TIMESTAMP NULL
-```
-
-### 12.6 Tabel `sppd_biayas`
-
-```sql
-id BIGINT PRIMARY KEY
-sppd_id BIGINT
-uang_harian DECIMAL(15,2) DEFAULT 0
-transport DECIMAL(15,2) DEFAULT 0
-penginapan DECIMAL(15,2) DEFAULT 0
-tiket DECIMAL(15,2) DEFAULT 0
-biaya_lainnya DECIMAL(15,2) DEFAULT 0
-total_biaya DECIMAL(15,2) DEFAULT 0
-status_verifikasi VARCHAR(50) DEFAULT 'draft'
-verified_by BIGINT NULL
-verified_at TIMESTAMP NULL
-catatan_verifikasi TEXT NULL
-created_at TIMESTAMP
-updated_at TIMESTAMP
-```
-
-### 12.7 Tabel `approval_logs`
-
-```sql
-id BIGINT PRIMARY KEY
-approvable_type VARCHAR(255)
-approvable_id BIGINT
-user_id BIGINT
-role VARCHAR(50)
-aksi ENUM('ajukan','setujui','tolak','revisi','batalkan')
-status_sebelum VARCHAR(50) NULL
-status_sesudah VARCHAR(50)
-catatan TEXT NULL
-created_at TIMESTAMP
-updated_at TIMESTAMP
-```
-
-### 12.8 Tabel `arsip_dokumens`
-
-```sql
-id BIGINT PRIMARY KEY
-arsipable_type VARCHAR(255)
-arsipable_id BIGINT
-kategori VARCHAR(100)
-nama_file VARCHAR(255)
-path_file VARCHAR(500)
-mime_type VARCHAR(100)
-ukuran_file BIGINT
-uploaded_by BIGINT
-created_at TIMESTAMP
-updated_at TIMESTAMP
-deleted_at TIMESTAMP NULL
-```
-
-### 12.9 Tabel `system_settings`
-
-```sql
-id BIGINT PRIMARY KEY
-key VARCHAR(255) UNIQUE
-value TEXT NULL
-type VARCHAR(50) DEFAULT 'string'
-created_at TIMESTAMP
-updated_at TIMESTAMP
-```
-
-### 12.10 Tabel `document_templates`
-
-```sql
-id BIGINT PRIMARY KEY
-kode VARCHAR(100) UNIQUE
-nama VARCHAR(255)
-jenis ENUM('surat_tugas','sppd','kwitansi')
-konten JSON
-is_active BOOLEAN DEFAULT TRUE
-created_by BIGINT NULL
-updated_by BIGINT NULL
-created_at TIMESTAMP
-updated_at TIMESTAMP
-```
-
-Contoh struktur `konten` untuk surat tugas:
-
-```json
-{
-  "judul": "SURAT TUGAS",
-  "kalimat_pembuka": "...",
-  "kalimat_penugasan": "...",
-  "kalimat_penutup": "..."
-}
-```
-
-Contoh struktur `konten` untuk SPPD:
-
-```json
-{
-  "judul": "SURAT PERINTAH PERJALANAN DINAS",
-  "teks_pemeriksaan": "...",
-  "teks_perhatian": "..."
-}
-```
-
-Contoh struktur `konten` untuk kwitansi:
-
-```json
-{
-  "judul": "KWITANSI",
-  "kalimat_penerimaan": "...",
-  "kalimat_uraian": "...",
-  "kalimat_penutup": "..."
-}
-```
-
-### 12.11 Tabel `document_assets`
-
-```sql
-id BIGINT PRIMARY KEY
-jenis ENUM('kop_surat','logo','stempel','tanda_tangan')
-nama VARCHAR(255)
-path_file VARCHAR(500)
-mime_type VARCHAR(100)
-ukuran_file BIGINT
-is_active BOOLEAN DEFAULT TRUE
-uploaded_by BIGINT
-created_at TIMESTAMP
-updated_at TIMESTAMP
-deleted_at TIMESTAMP NULL
-```
+- `key`
+- `value`
+- `type`
 
 ---
 
-## 13. Relasi Data Utama
+## 10. Dokumen PDF
 
-- `users.pegawai_id` berelasi opsional ke `pegawais.id`.
-- `surat_tugas` memiliki banyak `pegawai` melalui `surat_tugas_pegawai`.
-- `surat_tugas` memiliki banyak `sppds`.
-- `sppds` dimiliki oleh satu `surat_tugas` dan satu `pegawai`.
-- `sppds` memiliki satu `sppd_biayas`.
-- `approval_logs` bersifat polymorphic agar dapat mencatat approval surat tugas dan biaya.
-- `arsip_dokumens` bersifat polymorphic agar dapat menyimpan lampiran untuk surat tugas, SPPD, atau biaya.
-- `document_templates` menyimpan template teks dinamis untuk surat tugas, SPPD, dan kwitansi.
-- `document_assets` menyimpan kop surat siap pakai dan aset dokumen lain yang digunakan saat cetak PDF.
+Dokumen yang tersedia:
 
----
-
-## 14. Kebutuhan Non-Fungsional
-
-### 14.1 Keamanan
-
-- Authentication wajib untuk seluruh fitur internal.
-- Password disimpan menggunakan hashing Laravel.
-- Authorization menggunakan role, policy, atau gate.
-- Proteksi CSRF aktif.
-- Validasi file upload berdasarkan mime type dan ukuran.
-- File privat tidak boleh diakses langsung tanpa pengecekan izin.
-- Aktivitas penting dicatat pada log.
-
-### 14.2 Performa
-
-- Halaman daftar menggunakan pagination.
-- Pencarian dan filter tidak memuat semua data sekaligus.
-- Kolom yang sering difilter perlu index database.
-- Export besar sebaiknya dapat dijalankan melalui job/queue pada fase lanjutan.
-
-### 14.3 Audit dan Jejak Aktivitas
-
-- Sistem mencatat pembuatan, perubahan, pengajuan, approval, penolakan, verifikasi, upload, dan download dokumen penting.
-- Log minimal menyimpan user, waktu, aksi, data terkait, dan catatan.
-
-### 14.4 Backup dan Retensi
-
-- Database perlu mekanisme backup berkala.
-- File arsip perlu disimpan dalam struktur folder yang konsisten.
-- Dokumen yang sudah selesai tidak boleh dihapus permanen oleh user biasa.
-
-### 14.5 Kompatibilitas
-
-- Mendukung browser modern: Chrome, Edge, Firefox.
-- Tampilan responsif untuk desktop, tablet, dan laptop.
-- Opsi NativePHP + Electron dapat dipertimbangkan setelah versi web stabil.
-
----
-
-## 15. Template Dokumen PDF
-
-Dokumen PDF minimal:
-
-- Surat Tugas.
+- Surat Tugas/SPT.
 - SPPD.
-- Rincian Biaya.
 - Kwitansi.
-- Rekap Laporan.
 
-Elemen wajib:
+Fitur dokumen:
 
-- Kop surat siap pakai dari file upload aktif.
-- Nomor dokumen.
-- Tanggal dokumen.
-- Data pegawai.
-- Tujuan perjalanan.
-- Tanggal perjalanan.
-- Pejabat penandatangan.
+- Review sebelum cetak.
+- Cetak PDF.
+- Kop surat otomatis atau kop surat jadi.
+- Template penuh dari setting.
 - QR Code validasi.
-
-QR Code diarahkan ke halaman validasi publik/terbatas yang menampilkan status keaslian dokumen, nomor dokumen, tanggal, dan ringkasan data non-sensitif.
-
-### 15.1 Editor Template Dokumen
-
-Sistem menyediakan editor template dokumen agar admin dapat mengubah teks resmi tanpa perlu mengubah kode aplikasi.
-
-Field template Surat Tugas:
-
-- Judul Surat Tugas.
-- Kalimat Pembuka.
-- Kalimat Penugasan.
-- Kalimat Penutup.
-
-Field template SPPD:
-
-- Judul SPPD.
-- Teks Pemeriksaan SPPD.
-- Teks Perhatian SPPD.
-
-Field template Kwitansi:
-
-- Judul Kwitansi.
-- Kalimat Penerimaan Pembayaran.
-- Kalimat Uraian Pembayaran.
-- Kalimat Penutup Kwitansi.
-
-Editor template perlu mendukung placeholder data dinamis, misalnya:
-
-```text
-{nama_pegawai}
-{nip}
-{jabatan}
-{unit_kerja}
-{nomor_surat}
-{nomor_sppd}
-{nomor_kwitansi}
-{tanggal_surat}
-{tanggal_berangkat}
-{tanggal_kembali}
-{tempat_tujuan}
-{maksud_perjalanan}
-{total_biaya}
-{terbilang_total_biaya}
-{nama_pejabat}
-```
-
-Aturan editor:
-
-- Admin dapat menyimpan perubahan template.
-- Template aktif digunakan untuk dokumen baru.
-- Dokumen lama menyimpan snapshot teks agar isi PDF lama tidak berubah ketika template diubah.
-- Sistem menyediakan preview sebelum template dipakai.
-- Placeholder yang tidak dikenal harus ditandai pada preview atau ditolak saat penyimpanan.
-
-### 15.2 Upload Kop Surat
-
-Kop surat tidak dibuat manual dari field logo/nama instansi, tetapi dapat diupload sebagai desain kop yang sudah jadi.
-
-Aturan upload kop surat:
-
-- Format yang disarankan: PNG atau JPG resolusi tinggi.
-- PDF dapat diterima jika proses render PDF mendukung penggunaannya dengan stabil.
-- Admin dapat memilih satu kop surat aktif.
-- Kop surat aktif digunakan pada Surat Tugas, SPPD, Kwitansi, dan dokumen resmi lain.
-- Sistem menyimpan file kop surat di storage dan tidak mengekspos path langsung ke publik.
+- Posisi dan margin dapat diatur.
 
 ---
 
-## 16. Import dan Export
+## 11. UI/UX
 
-### 16.1 Import Pegawai
+Karakter tampilan:
 
-Kolom minimal:
-
-- NIP.
-- Nama.
-- Pangkat.
-- Golongan.
-- Jabatan.
-- Unit kerja.
-- Nomor telepon.
-- Email.
-
-Aturan:
-
-- NIP wajib dan unik.
-- Baris invalid tidak boleh menghentikan seluruh proses import.
-- Sistem menampilkan ringkasan hasil import.
-
-### 16.2 Export
-
-Format export:
-
-- Excel untuk data tabular.
-- PDF untuk dokumen resmi dan laporan siap cetak.
+- Profesional.
+- Bersih.
+- Cocok untuk aplikasi administrasi kantor.
+- Sidebar sticky di desktop.
+- Topbar sticky.
+- Sidebar mobile berupa menu geser.
+- User tampil di topbar dekat tombol keluar.
+- Branding aplikasi memakai ikon eSPPD.
+- Login menampilkan "Sistem Informasi Perjalanan Dinas".
+- Footer login dan sidebar menampilkan "Powered by Combrof Digital Solution".
 
 ---
 
-## 17. Risiko dan Mitigasi
+## 12. Teknologi
+
+| Kebutuhan | Teknologi |
+|---|---|
+| Backend | Laravel 12 |
+| Frontend | Blade + Livewire 3 |
+| UI | Bootstrap 5 + CoreUI |
+| Editor | TinyMCE |
+| PDF | DomPDF |
+| QR Code | Endroid QRCode |
+| Excel | Laravel Excel |
+| Database Dev | SQLite |
+| Database Produksi | MySQL/MariaDB |
+| Storage | Laravel Storage |
+
+---
+
+## 13. Kebutuhan Non-Fungsional
+
+### 13.1 Keamanan
+
+- Authentication wajib untuk fitur internal.
+- Role-based authorization.
+- Password hashed.
+- CSRF aktif.
+- Validasi upload.
+- File disimpan lewat Storage.
+- Audit log untuk aksi penting.
+
+### 13.2 Performa
+
+- Pagination pada daftar.
+- Query dibatasi sesuai filter.
+- Export Excel untuk laporan.
+- File upload dibatasi ukuran.
+
+### 13.3 Responsivitas
+
+- Desktop dengan sidebar tetap.
+- Tablet dan smartphone dengan sidebar geser.
+- Topbar tetap terlihat.
+- Tabel menggunakan wrapper responsif.
+
+### 13.4 Audit
+
+- Perubahan data penting dicatat.
+- Riwayat menyimpan user, kategori, aksi, ringkasan, data sebelum, dan data sesudah.
+
+---
+
+## 14. Risiko dan Mitigasi
 
 | Risiko | Dampak | Mitigasi |
 |---|---|---|
-| Nomor surat ganda | Dokumen tidak valid | Gunakan unique constraint dan service generator nomor dengan transaksi database. |
-| File arsip bocor | Data sensitif terbuka | Gunakan private storage dan authorization saat download. |
-| Data biaya tidak konsisten | Laporan salah | Hitung total dari komponen biaya dan validasi di backend. |
-| Approval dilewati | Proses tidak sesuai SOP | Gunakan state/status yang jelas dan policy per role. |
-| Import data pegawai berantakan | Data master kotor | Validasi per baris dan tampilkan error import. |
-| Dokumen lama berubah akibat setting baru | Arsip tidak konsisten | Simpan snapshot data penting saat dokumen dibuat. |
+| Nomor dokumen ganda | Dokumen tidak valid | Unique constraint dan service nomor dokumen |
+| Format surat rusak saat diedit | PDF tidak rapi | Preview sebelum simpan dan sanitasi HTML |
+| File upload tidak sesuai | Risiko keamanan | Validasi mime dan ukuran |
+| Biaya tidak konsisten | Laporan salah | Kalkulasi realtime dan hitung ulang backend |
+| User salah akses | Data bocor | Role middleware dan pembatasan pegawai |
+| Perubahan tidak terlacak | Sulit audit | Riwayat perubahan |
 
 ---
 
-## 18. Prioritas Implementasi
+## 15. Status Implementasi
 
-### 18.1 MVP
+Sudah diimplementasikan:
 
-1. Authentication dan role dasar.
-2. Master pegawai.
-3. Surat tugas.
-4. Approval pimpinan.
-5. SPPD.
-6. Rincian biaya.
-7. Verifikasi bendahara.
-8. Cetak PDF surat tugas dan SPPD.
-9. Cetak kwitansi.
-10. Pengaturan template teks dokumen.
-11. Upload kop surat.
-12. Dashboard ringkas.
-13. Laporan dasar.
+- Authentication.
+- Role pengguna.
+- Dashboard.
+- Manajemen akun.
+- Manajemen pegawai.
+- Surat Tugas.
+- Approval pimpinan.
+- SPPD.
+- Rincian biaya detail.
+- Master standar biaya.
+- Verifikasi bendahara.
+- Kwitansi.
+- Review/cetak SPT, SPPD, Kwitansi.
+- Editor format penuh.
+- Preview format sebelum simpan.
+- Upload kop surat jadi.
+- Upload bukti perjalanan.
+- Laporan perjalanan.
+- Riwayat perubahan.
+- Laporan dan export Excel.
+- QR Code validasi.
+- Branding dan ikon aplikasi.
+- Responsive mobile.
 
-### 18.2 Fase Lanjutan
+Belum termasuk:
 
-1. QR Code validasi dokumen.
-2. Import/export Excel lengkap.
-3. Arsip digital dengan preview.
-4. Audit log lengkap.
-5. Versi template dokumen dan riwayat perubahan template.
-6. Desktop app dengan NativePHP + Electron.
-7. Queue untuk export besar dan proses berat.
-
----
-
-## 19. Kriteria Sukses
-
-- Operator dapat membuat surat tugas dan SPPD tanpa dokumen manual.
-- Pimpinan dapat melakukan approval secara digital.
-- Bendahara dapat memverifikasi biaya secara digital.
-- Pegawai dapat melihat riwayat perjalanan dinasnya.
-- Dokumen PDF dapat dicetak dengan format konsisten.
-- Admin dapat mengubah teks Surat Tugas, SPPD, dan Kwitansi dari editor template.
-- Admin dapat mengupload kop surat siap pakai untuk dokumen resmi.
-- Tidak ada nomor surat/SPPD ganda.
-- Laporan perjalanan dan biaya dapat difilter dan diekspor.
-- Arsip digital dapat ditemukan kembali dengan cepat.
+- Tanda tangan elektronik tersertifikasi.
+- Integrasi sistem eksternal.
+- Mobile app native.
+- Versioning template yang dapat dipilih ulang sebagai arsip versi.
 
 ---
 
-## 20. Catatan Review PRD
+## 16. Kriteria Sukses
 
-Dokumen awal sudah memiliki fondasi yang tepat, terutama pada pilihan teknologi, role pengguna, modul utama, dan struktur data dasar. Bagian yang sebelumnya masih perlu dilengkapi adalah:
-
-- Ruang lingkup dan batasan versi awal.
-- Matriks hak akses per role.
-- Detail workflow bisnis.
-- Aturan status dokumen.
-- Aturan nomor surat dan nomor SPPD.
-- Kriteria penerimaan per modul.
-- Rancangan tabel relasi untuk pegawai pada surat tugas.
-- Audit log approval.
-- Arsip dokumen.
-- Pengaturan sistem.
-- Editor template teks untuk Surat Tugas, SPPD, dan Kwitansi.
-- Upload kop surat siap pakai.
-- Kebutuhan non-fungsional.
-- Risiko dan mitigasi.
-- Prioritas MVP dan fase lanjutan.
+- Admin dapat mengelola akun dan setting.
+- Operator dapat membuat SPT dan SPPD.
+- Pimpinan dapat approval digital.
+- Bendahara dapat verifikasi biaya.
+- Pegawai dapat melihat dokumen dan mengisi laporan miliknya.
+- Template surat dan kwitansi bisa diedit tanpa kode.
+- Dokumen bisa direview sebelum dicetak.
+- Bukti perjalanan tersimpan digital.
+- Riwayat perubahan tercatat.
+- Aplikasi nyaman digunakan di desktop dan smartphone.
 
 ---
 
-## 21. Penutup
+## 17. Penutup
 
-eSPPD diharapkan menjadi solusi digital administrasi perjalanan dinas yang cepat, aman, modern, dan terintegrasi untuk instansi pemerintah. PRD versi ini dapat digunakan sebagai acuan awal untuk menyusun migration database, backlog fitur, desain UI, dan rencana implementasi bertahap.
+PRD ini menjadi acuan produk eSPPD sesuai kondisi implementasi saat ini. Pengembangan lanjutan dapat difokuskan pada integrasi eksternal, tanda tangan elektronik, versioning template lanjutan, dan fitur backup/restore operasional.
 
 ---
 
 ## Dikembangkan Oleh
 
-Combrof Digital Solution
+**Combrof Digital Solution**
+

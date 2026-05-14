@@ -1,66 +1,220 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# eSPPD
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem Informasi Perjalanan Dinas untuk mengelola Surat Tugas, SPPD, rincian biaya, kwitansi, bukti perjalanan, laporan perjalanan, approval, dan arsip dokumen secara digital.
 
-## About Laravel
+Dikembangkan oleh **Combrof Digital Solution**.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Dashboard monitoring Surat Tugas, SPPD, total biaya, status, pengajuan terbaru, dan approval tertunda.
+- Manajemen akun pengguna: tambah, edit, hapus, role, dan relasi akun ke pegawai.
+- Manajemen data pegawai.
+- Surat Tugas/SPT dengan approval pimpinan dan PDF siap cetak.
+- SPPD dari Surat Tugas yang sudah disetujui.
+- Rincian biaya dengan kalkulasi otomatis realtime.
+- Master Standar Biaya sebagai acuan tiket, hotel, uang harian, taxi, representatif, sumber dana, dan sub kegiatan.
+- Kwitansi perjalanan dinas dengan format penuh yang bisa diedit.
+- Upload bukti perjalanan: tiket, boarding pass, hotel, taxi, foto kegiatan, laporan, dan dokumen lain.
+- Laporan perjalanan setelah pegawai kembali.
+- Riwayat perubahan untuk template, pengaturan, SPT, SPPD, biaya, bukti, laporan, akun, dan master biaya.
+- Setting sistem berbasis kategori: Profil, Surat & Nomor, Format Penuh, Cetak & Posisi, Kwitansi, dan Upload.
+- Editor WYSIWYG TinyMCE untuk format penuh SPT, SPPD, dan Kwitansi.
+- Preview format surat sebelum disimpan.
+- Upload kop surat jadi.
+- Review dan cetak PDF SPT, SPPD, dan Kwitansi.
+- QR Code validasi dokumen.
+- Laporan dan export Excel.
+- Tampilan responsif untuk desktop, tablet, dan smartphone.
+- Sidebar sticky di desktop dan menu geser di mobile.
+- Branding aplikasi dengan ikon eSPPD dan teks Powered by Combrof Digital Solution.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Role Pengguna
 
-## Learning Laravel
+| Role | Akses Utama |
+|---|---|
+| Admin | Semua fitur, pengaturan, akun, master data, template, riwayat |
+| Operator | Pegawai, Surat Tugas, SPPD, rincian biaya, upload bukti |
+| Pimpinan | Review/approval Surat Tugas, laporan, riwayat tertentu |
+| Bendahara | Rincian biaya, verifikasi biaya, bukti, laporan |
+| Pegawai | Melihat dokumen miliknya, upload bukti, laporan perjalanan |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Teknologi
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- Laravel 12
+- Livewire 3
+- Bootstrap 5
+- CoreUI
+- DomPDF
+- Endroid QRCode
+- Laravel Excel
+- TinyMCE
+- SQLite untuk pengembangan
+- MySQL direkomendasikan untuk produksi
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Persyaratan
 
-## Laravel Sponsors
+- PHP sesuai kebutuhan Laravel 12
+- Composer
+- Node.js dan npm
+- SQLite untuk development lokal, atau MySQL/MariaDB untuk produksi
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Instalasi Lokal
 
-### Premium Partners
+1. Install dependency PHP:
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+```bash
+composer install
+```
 
-## Contributing
+2. Salin file environment:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+copy .env.example .env
+```
 
-## Code of Conduct
+3. Generate app key:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan key:generate
+```
 
-## Security Vulnerabilities
+4. Siapkan database sesuai `.env`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Untuk SQLite, buat file database jika belum ada:
 
-## License
+```bash
+type nul > database\database.sqlite
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+5. Jalankan migrasi dan seeder:
+
+```bash
+php artisan migrate --seed
+```
+
+6. Buat storage link:
+
+```bash
+php artisan storage:link
+```
+
+7. Jalankan aplikasi:
+
+```bash
+php artisan serve
+```
+
+8. Buka aplikasi:
+
+```text
+http://127.0.0.1:8000
+```
+
+## Akun Demo
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@esppd.test | password |
+| Operator | operator@esppd.test | password |
+| Pimpinan | pimpinan@esppd.test | password |
+| Bendahara | bendahara@esppd.test | password |
+| Pegawai | pegawai@esppd.test | password |
+
+## Alur Kerja Utama
+
+1. Admin/operator mengisi data pegawai.
+2. Admin/operator membuat Surat Tugas.
+3. Surat Tugas diajukan ke pimpinan.
+4. Pimpinan menyetujui atau menolak.
+5. Jika disetujui, admin/operator membuat SPPD.
+6. Admin/operator/bendahara mengisi rincian biaya.
+7. Bendahara memverifikasi biaya.
+8. SPT, SPPD, dan Kwitansi dapat direview dan dicetak.
+9. Bukti perjalanan diupload ke detail SPPD.
+10. Pegawai/admin mengisi laporan perjalanan.
+11. Riwayat perubahan tercatat otomatis.
+
+## Format Surat dan Kwitansi
+
+Format dokumen dapat diedit melalui **Pengaturan > Format Penuh**.
+
+Editor mendukung:
+
+- Format teks dasar.
+- Tabel.
+- Alignment.
+- Placeholder data dinamis.
+- Preview PDF sebelum disimpan.
+
+Contoh placeholder:
+
+- `{kop_surat}`
+- `{nomor_surat}`
+- `{nomor_sppd}`
+- `{nama_pegawai}`
+- `{nip}`
+- `{jabatan_pegawai}`
+- `{tujuan}`
+- `{tanggal_berangkat}`
+- `{tanggal_kembali}`
+- `{tabel_pegawai}`
+- `{tabel_sppd}`
+- `{catatan_perjalanan}`
+- `{nilai_total}`
+- `{terbilang}`
+- `{tanggal_kwitansi_panjang}`
+
+## Upload File
+
+Fitur upload digunakan untuk:
+
+- Logo instansi.
+- Kop surat jadi.
+- Bukti perjalanan.
+- Lampiran pendukung.
+
+File publik disimpan melalui Laravel Storage dan membutuhkan:
+
+```bash
+php artisan storage:link
+```
+
+## Pengujian
+
+Jalankan test:
+
+```bash
+php artisan test
+```
+
+## Catatan Produksi
+
+Sebelum dipakai di produksi:
+
+- Gunakan database MySQL/MariaDB.
+- Set `APP_ENV=production`.
+- Set `APP_DEBUG=false`.
+- Gunakan web server seperti Nginx/Apache.
+- Jalankan queue jika export besar atau proses berat ditambahkan.
+- Atur backup database dan storage secara berkala.
+- Pastikan permission folder `storage` dan `bootstrap/cache` benar.
+
+## Struktur Modul
+
+- `Pegawai`
+- `Users/Akun`
+- `Surat Tugas`
+- `SPPD`
+- `Rincian Biaya`
+- `Master Standar Biaya`
+- `Bukti Perjalanan`
+- `Laporan Perjalanan`
+- `Dokumen PDF`
+- `Setting`
+- `Riwayat Perubahan`
+- `Laporan/Export`
+
+## Status Implementasi
+
+Versi saat ini sudah mencakup modul inti dan beberapa fitur lanjutan operasional, termasuk editor format penuh dokumen, upload bukti, laporan perjalanan, audit log, manajemen akun, responsive mobile, dan branding aplikasi.
+
